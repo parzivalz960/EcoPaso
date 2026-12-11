@@ -1,0 +1,488 @@
+/* RNF-04: Variables de Diseño (Design Tokens) */
+:root {
+    /* =========================================================
+     REGLA 60-30-10 (RNF-02)
+     ========================================================= */
+
+    /* 60% Fondo neutro/claro */
+    --color-bg-neutral: #FFFFFF;
+    /* Blanco neutro: Fondo general de lectura */
+
+    /* 30% Áreas de contenido e identidad natural */
+    --color-surface-sky: #DCEBF3;
+    /* Azul cielo claro: Header, tarjetas y contenedores */
+    --color-accent-sky: #6BAED6;
+    /* Azul medio: Bordes, activo en menú y hover */
+    --color-olive: #7A8B2C;
+    /* Verde oliva: Etiquetas y categorías */
+    --color-primary: #2F3D14;
+    /* Verde bosque: Títulos, enlaces y footer */
+
+    /* 10% Acentos oscuros para botones de compra (CTA) */
+    --color-cta: #111111;
+    /* Negro / gris muy oscuro: Texto y botones principales */
+    --color-cta-hover: #2F3D14;
+    /* Verde bosque al pasar el cursor (contraste > 11:1) */
+    --color-cta-text: #FFFFFF;
+    /* Blanco sobre botones oscuros (contraste 18.8:1) */
+
+    /* =========================================================
+     SEMÁNTICA DE DISPONIBILIDAD (RF-02 y RF-04) + WCAG (RNF-03)
+     ========================================================= */
+    --color-success: #2F3D14;
+    /* Verde bosque / stock disponible (contraste > 10:1) */
+    --color-success-bg: #E6F0D8;
+    --color-warning: #8A4500;
+    /* Amarillo/Naranja oscuro pocas unidades (contraste > 5.5:1) */
+    --color-warning-bg: #FFF3D6;
+    --color-danger: #B31B1B;
+    /* Rojo agotado (contraste > 6.2:1) */
+    --color-danger-bg: #FDE8E8;
+
+    --border-radius: 12px;
+    --transition: all 0.25s ease;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* 60% Blanco neutro como fondo general de lectura */
+body {
+    background-color: var(--color-bg-neutral);
+    color: var(--color-cta);
+    line-height: 1.5;
+}
+
+/* =========================================================
+   RF-01: ENCABEZADO DE NAVEGACIÓN (Fondo Azul cielo claro)
+   ========================================================= */
+.header {
+    background-color: var(--color-surface-sky);
+    border-bottom: 2px solid var(--color-accent-sky);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-group {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.logo-icon {
+    font-size: 1.8rem;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    letter-spacing: -0.5px;
+}
+
+.logo-tagline {
+    font-size: 0.75rem;
+    color: var(--color-cta);
+    font-weight: 500;
+    display: block;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-primary);
+    font-weight: 700;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    padding: 0.5rem 0.9rem;
+    border-radius: 8px;
+}
+
+/* Azul medio para elemento activo del menú y hover */
+.nav-link:hover,
+.nav-link.active {
+    background-color: var(--color-accent-sky);
+    color: var(--color-cta);
+}
+
+.cart-btn {
+    background-color: var(--color-bg-neutral);
+    border: 2px solid var(--color-accent-sky);
+    padding: 0.55rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 700;
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.cart-btn:hover {
+    background-color: var(--color-accent-sky);
+    color: var(--color-cta);
+}
+
+/* =========================================================
+   RF-01: HERO BANNER (Producto Estrella - 30% Contenido)
+   ========================================================= */
+.hero {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.hero-card {
+    background-color: var(--color-surface-sky);
+    border-radius: 20px;
+    border: 2px solid var(--color-accent-sky);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    overflow: hidden;
+}
+
+.hero-img-container {
+    background-color: var(--color-bg-neutral);
+    border-right: 2px solid var(--color-accent-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2.5rem;
+    position: relative;
+}
+
+/* Verde oliva para etiquetas */
+.hero-tag {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    background-color: var(--color-olive);
+    color: var(--color-bg-neutral);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    letter-spacing: 0.8px;
+}
+
+.hero-img {
+    max-width: 88%;
+    height: auto;
+    transform: rotate(-8deg);
+    filter: drop-shadow(0 12px 20px rgba(17, 17, 17, 0.12));
+}
+
+.hero-content {
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Verde bosque para títulos */
+.hero-title {
+    font-size: 2.4rem;
+    color: var(--color-primary);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+    font-weight: 800;
+}
+
+/* Negro/gris muy oscuro para texto de lectura */
+.hero-desc {
+    color: var(--color-cta);
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.price-tag {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--color-cta);
+}
+
+/* =========================================================
+   RF-02 & RF-04: BADGES DE DISPONIBILIDAD (Semántica + Texto)
+   ========================================================= */
+.stock-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    border: 1px solid currentColor;
+}
+
+.stock-badge.available {
+    color: var(--color-success);
+    background-color: var(--color-success-bg);
+}
+
+.stock-badge.low {
+    color: var(--color-warning);
+    background-color: var(--color-warning-bg);
+}
+
+.stock-badge.out {
+    color: var(--color-danger);
+    background-color: var(--color-danger-bg);
+}
+
+.stock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+/* =========================================================
+   RF-03 & RNF-02: BOTÓN DE COMPRA PRINCIPAL (10% Acento Oscuro)
+   ========================================================= */
+.btn-cta {
+    background-color: var(--color-cta);
+    color: var(--color-cta-text);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+}
+
+.btn-cta:hover {
+    background-color: var(--color-cta-hover);
+    transform: translateY(-2px);
+}
+
+.btn-cta:disabled {
+    background-color: #CCCCCC;
+    color: #4A4A4A;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* =========================================================
+   RF-01: BARRA DE CATEGORÍAS (Verde oliva)
+   ========================================================= */
+.categories-section {
+    max-width: 1200px;
+    margin: 2.5rem auto 1.25rem;
+    padding: 0 1.5rem;
+}
+
+.categories-header {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.85rem;
+}
+
+.categories-bar {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.5rem;
+}
+
+.category-pill {
+    background-color: var(--color-bg-neutral);
+    border: 2px solid var(--color-olive);
+    color: var(--color-primary);
+    padding: 0.55rem 1.3rem;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+}
+
+.category-pill:hover,
+.category-pill.active {
+    background-color: var(--color-olive);
+    color: var(--color-bg-neutral);
+}
+
+/* =========================================================
+   RF-01: CUADRÍCULA DE PRODUCTOS (Tarjetas Azul cielo claro)
+   ========================================================= */
+.catalog-section {
+    max-width: 1200px;
+    margin: 0 auto 4rem;
+    padding: 0 1.5rem;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+}
+
+.product-card {
+    background-color: var(--color-surface-sky);
+    border-radius: var(--border-radius);
+    border: 1.5px solid var(--color-accent-sky);
+    overflow: hidden;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-primary);
+}
+
+.product-img-box {
+    background-color: var(--color-bg-neutral);
+    border-bottom: 1.5px solid var(--color-accent-sky);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 200px;
+}
+
+.product-img {
+    max-width: 85%;
+    max-height: 85%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+    gap: 0.5rem;
+}
+
+/* Etiqueta ecológica en Verde oliva */
+.product-eco {
+    font-size: 0.72rem;
+    background-color: var(--color-olive);
+    color: var(--color-bg-neutral);
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+/* Título de tarjeta en Verde bosque */
+.product-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+.product-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.product-price {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-cta);
+}
+
+/* Botón principal de compra (10% Negro / gris muy oscuro) */
+.btn-card-cta {
+    background-color: var(--color-cta);
+    color: var(--color-cta-text);
+    border: none;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    width: 100%;
+    text-align: center;
+}
+
+.btn-card-cta:hover {
+    background-color: var(--color-cta-hover);
+}
+
+.btn-card-cta:disabled {
+    background-color: #C7D4DC;
+    color: #3B464D;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   PIE DE PÁGINA (Verde bosque)
+   ========================================================= */
+.footer {
+    background-color: var(--color-primary);
+    color: var(--color-bg-neutral);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-card {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-img-container {
+        border-right: none;
+        border-bottom: 2px solid var(--color-accent-sky);
+    }
+
+    .hero-content {
+        padding: 2rem 1.5rem;
+    }
+
+    .hero-title {
+        font-size: 1.9rem;
+    }
+}

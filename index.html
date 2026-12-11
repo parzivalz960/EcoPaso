@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoPaso - Calzado Deportivo Sostenible</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- RF-01: Encabezado de Navegación -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo-group">
+                <span class="logo-icon">🌿</span>
+                <div>
+                    <span class="logo-text">EcoPaso</span>
+                    <span class="logo-tagline">Calzado Deportivo Sostenible</span>
+                </div>
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" class="nav-link active">Inicio</a></li>
+                    <li><a href="#" class="nav-link">Catálogo</a></li>
+                    <li><a href="#" class="nav-link">Sostenibilidad</a></li>
+                </ul>
+            </nav>
+            <button class="cart-btn">
+                <span>🛒</span> Carrito (0)
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- RF-01: Hero Banner (Producto Estrella) -->
+        <section class="hero">
+            <div class="hero-card">
+                <div class="hero-img-container">
+                    <span class="hero-tag">Producto Estrella ⭐</span>
+                    <!-- Representación visual de calzado deportivo sostenible -->
+                    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=600"
+                        alt="Zapatilla EcoPaso Terra-1" class="hero-img">
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">EcoPaso Terra-1</h1>
+                    <p class="hero-desc">Fabricadas con tejido de algodón orgánico regenerativo y suela de caucho
+                        natural silvestre. Diseño ultraligero que deja huella en el sendero, no en el planeta.</p>
+
+                    <div class="hero-meta">
+                        <span class="price-tag">$1,899 MXN</span>
+                        <!-- RF-02 & RF-04: Semáforo + Texto de accesibilidad -->
+                        <span class="stock-badge available">
+                            <span class="stock-dot"></span> Disponible
+                        </span>
+                    </div>
+
+                    <!-- RF-03: Botón de Compra Principal -->
+                    <button class="btn-cta" onclick="alert('¡Agregado al carrito: EcoPaso Terra-1!')">
+                        Comprar ahora ➜
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RF-01: Barra de Categorías -->
+        <section class="categories-section">
+            <h2 class="categories-header">Explorar por categoría</h2>
+            <div class="categories-bar">
+                <button class="category-pill active">Todas</button>
+                <button class="category-pill">Running</button>
+                <button class="category-pill">Senderismo</button>
+                <button class="category-pill">Uso Diario</button>
+                <button class="category-pill">Colección Orgánica</button>
+            </div>
+        </section>
+
+        <!-- RF-01: Cuadrícula de Productos Destacados -->
+        <section class="catalog-section">
+            <div class="catalog-grid">
+
+                <!-- Producto 1: Disponible -->
+                <article class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&q=80&w=400"
+                            alt="EcoPaso Bosque" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-row">
+                            <span class="product-eco">🌿 100% Biodegradable</span>
+                            <!-- RF-02 & RF-04: Verde + Texto "Disponible" -->
+                            <span class="stock-badge available">
+                                <span class="stock-dot"></span> Disponible
+                            </span>
+                        </div>
+                        <h3 class="product-title">EcoPaso Bosque</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$1,650 MXN</span>
+                            <!-- RF-03: CTA "Comprar ahora" -->
+                            <button class="btn-card-cta"
+                                onclick="alert('¡Agregado al carrito: EcoPaso Bosque!')">Comprar ahora</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 2: Pocas unidades -->
+                <article class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&q=80&w=400"
+                            alt="EcoPaso Río" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-row">
+                            <span class="product-eco">🌊 Plásticos del océano reciclados</span>
+                            <!-- RF-02 & RF-04: Amarillo/Naranja + Texto "Pocas unidades" -->
+                            <span class="stock-badge low">
+                                <span class="stock-dot"></span> Pocas unidades
+                            </span>
+                        </div>
+                        <h3 class="product-title">EcoPaso Río</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$1,720 MXN</span>
+                            <!-- RF-03: CTA "Comprar ahora" -->
+                            <button class="btn-card-cta" onclick="alert('¡Agregado al carrito: EcoPaso Río!')">Comprar
+                                ahora</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 3: Agotado -->
+                <article class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&q=80&w=400"
+                            alt="EcoPaso Brisa" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-row">
+                            <span class="product-eco">🍃 Fibra de bambú</span>
+                            <!-- RF-02 & RF-04: Rojo + Texto "Agotado" -->
+                            <span class="stock-badge out">
+                                <span class="stock-dot"></span> Agotado
+                            </span>
+                        </div>
+                        <h3 class="product-title">EcoPaso Brisa</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$1,590 MXN</span>
+                            <!-- RF-03: CTA inactivo/sin stock -->
+                            <button class="btn-card-cta" disabled>Agotado</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Producto 4: Disponible -->
+                <article class="product-card">
+                    <div class="product-img-box">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&q=80&w=400"
+                            alt="EcoPaso Sendero" class="product-img">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-row">
+                            <span class="product-eco">⛰️ Corcho y caucho natural</span>
+                            <!-- RF-02 & RF-04: Verde + Texto "Disponible" -->
+                            <span class="stock-badge available">
+                                <span class="stock-dot"></span> Disponible
+                            </span>
+                        </div>
+                        <h3 class="product-title">EcoPaso Sendero</h3>
+                        <div class="product-footer">
+                            <span class="product-price">$1,850 MXN</span>
+                            <!-- RF-03: CTA "Comprar ahora" -->
+                            <button class="btn-card-cta"
+                                onclick="alert('¡Agregado al carrito: EcoPaso Sendero!')">Comprar ahora</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>EcoPaso © 2026 — Calzado Deportivo Sostenible. Diseñado con accesibilidad WCAG AA (Contraste ≥ 4.5:1).</p>
+    </footer>
+
+</body>
+
+</html>
